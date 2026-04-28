@@ -173,25 +173,21 @@ error.log
 *.iws
 *.ipr
 
-# Vim / Emacs
+
 *.swp
 *.swo
 *~
 \#*\#
 .\#*
 
-# Sublime Text
 *.sublime-project
 *.sublime-workspace
 
-# Spyder
+
 .spyderproject.cfg
 .spyproject/
 
-# -----------------------------------------------------------------------------
-# OS
-# -----------------------------------------------------------------------------
-# macOS
+
 .DS_Store
 .AppleDouble
 .LSOverride
@@ -229,3 +225,13 @@ scratch/
 htmlcov/
 site/          # mkdocs build output
 docs/_build/
+
+
+
+venv/
+.env
+__pycache__/
+*.pyc
+app/models/artifacts/
+data/
+*.ipynb_checkpoints/
