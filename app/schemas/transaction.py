@@ -37,3 +37,5 @@ class PredictionOutput(BaseModel):
     fraud_probability: float
     iso_score: float
     xgb_probability: float
+    velocity_score: float
+    hour_of_day: int

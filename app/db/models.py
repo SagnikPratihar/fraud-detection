@@ -14,4 +14,6 @@ class PredictionLog(Base):
     xgb_probability = Column(Float, nullable=False)
     final_score     = Column(Float, nullable=False)
     is_fraud        = Column(Boolean, nullable=False)
+    velocity_score  = Column(Float, nullable=True)   
+    hour_of_day     = Column(Integer, nullable=True)  
     created_at      = Column(DateTime, default=lambda: datetime.now(timezone.utc))
