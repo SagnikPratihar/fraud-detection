@@ -7,7 +7,7 @@ import random
 API_URL = "http://localhost:8000/api/v1/predict"
 DATA_PATH = "../data/creditcard.csv"
 NUM_TRANSACTIONS = 100  
-SLEEP_BETWEEN = 0.5     
+SLEEP_BETWEEN = 0.7     
 
 print("Loading dataset...")
 df = pd.read_csv(DATA_PATH)

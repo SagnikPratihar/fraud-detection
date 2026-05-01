@@ -20,14 +20,12 @@ st.set_page_config(
 st.title("Fraud Detection Monitor")
 st.markdown("Real-time monitoring of fraud predictions")
 
-# Auto-refresh every 10 seconds
 st.markdown(
-    '<meta http-equiv="refresh" content="30">',
+    '<meta http-equiv="refresh" content="5">',
     unsafe_allow_html=True
 )
 
-# Load data
-@st.cache_data(ttl=10)
+@st.cache_data(ttl=5)
 def load_data():
     with engine.connect() as conn:
         df = pd.read_sql(
@@ -41,14 +39,19 @@ df = load_data()
 if df.empty:
     st.warning("No predictions yet. Send some transactions to the API first!")
     st.stop()
+    
+
+fraud_df = df[df['is_fraud'] == 1]
+avg_fraud_prob = fraud_df['final_score'].mean() if len(fraud_df) > 0 else 0
 
 # Top metrics 
-col1, col2, col3, col4 = st.columns(4)
+col1, col2, col3, col4, col5 = st.columns(5)
 
 col1.metric("Total Predictions", len(df))
 col2.metric("Fraud Detected", int(df['is_fraud'].sum()))
 col3.metric("Fraud Rate", f"{df['is_fraud'].mean()*100:.2f}%")
-col4.metric("Avg Fraud Probability", f"{df['final_score'].mean():.4f}")
+col4.metric("Avg Probability (All)", f"{df['final_score'].mean():.4f}")
+col5.metric("Avg Probability (Fraud)", f"{avg_fraud_prob:.4f}")
 
 st.divider()
 
